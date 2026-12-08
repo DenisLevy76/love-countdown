@@ -3,6 +3,7 @@ import together from "../public/imagem1.jpg";
 import costumes from "../public/imagem2.jpg";
 import kiss from "../public/imagem3.jpg";
 import Countdown from "./countdown";
+import LetterEnvelope from "./letter-envelope";
 
 const travel = {
   departure: "2027-01-22T18:20:00-03:00",
@@ -70,9 +71,11 @@ export default function Home() {
             <p className="arrival">
               <span className="calendar-icon" aria-hidden="true" />
               <time dateTime={travel.arrival}>
-                {localDate.format(new Date(travel.arrival))} <span>·</span> {formatTime(travel.arrival)}
+                {localDate.format(new Date(travel.arrival))}{" "}
+                <span className="arrival-local">
+                  <span aria-hidden="true">· </span>{formatTime(travel.arrival)} <span className="arrival-zone">em Belém</span>
+                </span>
               </time>
-              <span className="arrival-zone">em Belém</span>
             </p>
             <a className="primary-link" href="#viagem">
               Ver a viagem <span aria-hidden="true">↓</span>
@@ -92,7 +95,7 @@ export default function Home() {
                   alt="Nós dois juntinhos, lado a lado"
                   fill
                   preload
-                  sizes="(max-width: 420px) 74vw, (max-width: 760px) 355px, (max-width: 1100px) 34vw, 376px"
+                  sizes="(min-width: 75rem) 384px, (min-width: 48rem) 35vw, (min-width: 30rem) 335px, 77vw"
                 />
               </div>
               <figcaption>Meu lugar é do teu lado.</figcaption>
@@ -168,47 +171,29 @@ export default function Home() {
         </section>
 
         <section className="letter shell" id="carta" aria-labelledby="letter-title">
+          <div className="letter-copy">
+            <p className="eyebrow"><Heart /> Para você</p>
+            <h2 id="letter-title">Uma carta <em>pra ti.</em></h2>
+            <LetterEnvelope>
+              <div className="letter-body" tabIndex={0}>
+                <h3 id="letter-greeting">Meu amor,</h3>
+                <p>Quando penso no nosso reencontro, imagino aquele segundo em que a gente se vê no aeroporto e o resto fica baixinho. Tenho saudade até das coisas mais simples, de rir contigo e ficar do teu lado sem precisar dizer nada.</p>
+                <p>Vou estar te esperando em Belém. Tô contando os segundos pra trocar a saudade por um abraço bem demorado.</p>
+                <p className="signature">Até já, meu amor. <Heart /></p>
+              </div>
+            </LetterEnvelope>
+          </div>
           <div className="letter-photos">
             <figure className="snapshot snapshot-first">
               <div className="snapshot-photo">
-                <Image src={costumes} alt="Nós dois de chapéu de bruxo, em frente ao espelho" fill sizes="(max-width: 480px) 44vw, 228px" />
+                <Image src={costumes} alt="Nós dois de chapéu de bruxo, em frente ao espelho" fill sizes="(min-width: 75rem) 218px, (min-width: 48rem) 24vw, (min-width: 28rem) 190px, 43vw" />
               </div>
             </figure>
             <figure className="snapshot snapshot-second">
               <div className="snapshot-photo">
-                <Image src={kiss} alt="Um beijo no teu rosto" fill sizes="(max-width: 480px) 44vw, 228px" />
+                <Image src={kiss} alt="Um beijo no teu rosto" fill sizes="(min-width: 75rem) 218px, (min-width: 48rem) 24vw, (min-width: 28rem) 190px, 43vw" />
               </div>
             </figure>
-          </div>
-          <div className="letter-copy">
-            <p className="eyebrow"><Heart /> Para você</p>
-            <h2 id="letter-title">Uma carta <em>pra ti.</em></h2>
-            <details className="letter-envelope">
-              <summary>
-                <span className="envelope-stage" aria-hidden="true">
-                  <span className="envelope">
-                    <span className="envelope-insert"><Heart /></span>
-                    <span className="envelope-pocket" />
-                    <span className="envelope-flap">
-                      <span className="envelope-seal"><Heart /></span>
-                    </span>
-                  </span>
-                </span>
-                <span className="letter-action">
-                  <span className="letter-open">Abrir a carta</span>
-                  <span className="letter-close">Fechar a carta</span>
-                  <span className="letter-chevron" aria-hidden="true" />
-                </span>
-              </summary>
-              <div className="letter-sheet">
-                <div className="letter-body">
-                  <p>Meu amor,</p>
-                  <p>Quando penso no nosso reencontro, imagino aquele segundo em que a gente se vê no aeroporto e o resto fica baixinho. Tenho saudade até das coisas mais simples, de rir contigo e ficar do teu lado sem precisar dizer nada.</p>
-                  <p>Vou estar te esperando em Belém. Tô contando os segundos pra trocar a saudade por um abraço bem demorado.</p>
-                  <p className="signature">Até já, meu amor. <Heart /></p>
-                </div>
-              </div>
-            </details>
           </div>
         </section>
       </main>

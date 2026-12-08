@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -19,6 +19,10 @@ const display = localFont({
 export const metadata: Metadata = {
   title: "Até o nosso abraço",
   description: "De Pelotas a Belém, uma contagem regressiva para o nosso reencontro.",
+};
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
