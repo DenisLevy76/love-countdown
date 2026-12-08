@@ -1,69 +1,224 @@
 import Image from "next/image";
+import together from "../public/imagem1.jpg";
+import costumes from "../public/imagem2.jpg";
+import kiss from "../public/imagem3.jpg";
+import Countdown from "./countdown";
+
+const travel = {
+  departure: "2027-01-22T18:20:00-03:00",
+  connectionArrival: "2027-01-22T20:25:00-03:00",
+  connectionDeparture: "2027-01-22T22:10:00-03:00",
+  arrival: "2027-01-23T01:45:00-03:00",
+};
+
+const localTime = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "America/Belem",
+  timeStyle: "short",
+});
+
+const localDate = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "America/Belem",
+  dateStyle: "long",
+});
+
+const shortDate = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "America/Belem",
+  day: "numeric",
+  month: "short",
+});
+
+function formatTime(date: string) {
+  return localTime.format(new Date(date)).replace(":", "h");
+}
+
+function duration(start: string, end: string) {
+  const minutes = (Date.parse(end) - Date.parse(start)) / 60000;
+  return `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}`;
+}
+
+function Heart({ className = "" }: { className?: string }) {
+  return <span className={`heart ${className}`} aria-hidden="true">♥</span>;
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <>
+      <header className="site-header" id="inicio">
+        <div className="shell header-inner">
+          <a className="wordmark" href="#inicio">
+            <span className="wordmark-mark"><Heart /></span>
+            Até o nosso abraço
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <nav aria-label="Navegação principal">
+            <a href="#reencontro">Reencontro</a>
+            <a href="#viagem">A viagem</a>
+            <a href="#carta">Para você</a>
+          </nav>
         </div>
+      </header>
+
+      <main>
+        <section className="hero shell" id="reencontro" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="eyebrow hero-eyebrow">De Pelotas a Belém</p>
+            <h1 id="hero-title">Nosso <em>reencontro.</em></h1>
+            <p className="hero-description">
+              A saudade já tem hora pra acabar. Tô contando os segundos pra te ter aqui e te abraçar de novo.
+            </p>
+            <h2 className="countdown-heading">Faltam para o nosso abraço</h2>
+            <Countdown arrival={travel.arrival} />
+            <p className="arrival">
+              <span className="calendar-icon" aria-hidden="true" />
+              <time dateTime={travel.arrival}>
+                {localDate.format(new Date(travel.arrival))} <span>·</span> {formatTime(travel.arrival)}
+              </time>
+              <span className="arrival-zone">em Belém</span>
+            </p>
+            <a className="primary-link" href="#viagem">
+              Ver a viagem <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div className="hero-art">
+            <div className="postcard-back" aria-hidden="true" />
+            <span className="sparkle sparkle-left" aria-hidden="true" />
+            <span className="sparkle sparkle-top" aria-hidden="true" />
+            <span className="sparkle sparkle-small" aria-hidden="true" />
+            <span className="art-heart" aria-hidden="true">♡</span>
+            <figure className="postcard">
+              <div className="postcard-photo">
+                <Image
+                  src={together}
+                  alt="Nós dois juntinhos, lado a lado"
+                  fill
+                  preload
+                  sizes="(max-width: 420px) 74vw, (max-width: 760px) 355px, (max-width: 1100px) 34vw, 376px"
+                />
+              </div>
+              <figcaption>Meu lugar é do teu lado.</figcaption>
+            </figure>
+            <div className="postmark" aria-hidden="true">
+              <span>PELOTAS</span>
+              <Heart />
+              <span>BELÉM</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="journey" id="viagem" aria-labelledby="journey-title">
+          <div className="shell">
+            <div className="section-heading">
+              <p className="eyebrow"><span aria-hidden="true">✈︎</span> Cartão de embarque</p>
+              <h2 id="journey-title">A tua viagem <em>até aqui.</em></h2>
+            </div>
+            <div className="ticket">
+              <div className="ticket-top">
+                <p>LATAM <span>·</span> Ida</p>
+                <p>
+                  <time dateTime={travel.departure}>{shortDate.format(new Date(travel.departure))}</time>
+                  {" → "}
+                  <time dateTime={travel.arrival}>{shortDate.format(new Date(travel.arrival))}</time>
+                </p>
+              </div>
+
+              <div className="ticket-route">
+                <div className="ticket-stop">
+                  <span className="eyebrow">Partida</span>
+                  <h3>PET</h3>
+                  <p className="stop-city">Pelotas, RS</p>
+                  <p className="stop-airport">João Simões Lopes Neto</p>
+                  <time dateTime={travel.departure}>{formatTime(travel.departure)}</time>
+                </div>
+                <div className="ticket-leg">
+                  <p>Voo 4745</p>
+                  <span className="route-line" aria-hidden="true">✈︎</span>
+                  <p>{duration(travel.departure, travel.connectionArrival)}</p>
+                </div>
+                <div className="ticket-stop">
+                  <span className="eyebrow">Conexão</span>
+                  <h3>GRU</h3>
+                  <p className="stop-city">Guarulhos, SP</p>
+                  <p className="stop-airport">Aeroporto de Guarulhos</p>
+                  <p className="connection-times">
+                    <time dateTime={travel.connectionArrival}>{formatTime(travel.connectionArrival)}</time>
+                    <span aria-label="até"> → </span>
+                    <time dateTime={travel.connectionDeparture}>{formatTime(travel.connectionDeparture)}</time>
+                  </p>
+                </div>
+                <div className="ticket-leg">
+                  <p>Voo 3226</p>
+                  <span className="route-line" aria-hidden="true">✈︎</span>
+                  <p>{duration(travel.connectionDeparture, travel.arrival)}</p>
+                </div>
+                <div className="ticket-stop ticket-destination">
+                  <span className="eyebrow">Chegada</span>
+                  <h3>BEL</h3>
+                  <p className="stop-city">Belém, PA</p>
+                  <p className="stop-airport">Val de Cans</p>
+                  <time dateTime={travel.arrival}>{formatTime(travel.arrival)}</time>
+                </div>
+              </div>
+
+              <div className="ticket-bottom">
+                <p>Conexão de <strong>{duration(travel.connectionArrival, travel.connectionDeparture)}</strong> com troca de aeronave</p>
+                <p>Tempo total <strong>{duration(travel.departure, travel.arrival)}</strong></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="letter shell" id="carta" aria-labelledby="letter-title">
+          <div className="letter-photos">
+            <figure className="snapshot snapshot-first">
+              <div className="snapshot-photo">
+                <Image src={costumes} alt="Nós dois de chapéu de bruxo, em frente ao espelho" fill sizes="(max-width: 480px) 44vw, 228px" />
+              </div>
+            </figure>
+            <figure className="snapshot snapshot-second">
+              <div className="snapshot-photo">
+                <Image src={kiss} alt="Um beijo no teu rosto" fill sizes="(max-width: 480px) 44vw, 228px" />
+              </div>
+            </figure>
+          </div>
+          <div className="letter-copy">
+            <p className="eyebrow"><Heart /> Para você</p>
+            <h2 id="letter-title">Uma carta <em>pra ti.</em></h2>
+            <details className="letter-envelope">
+              <summary>
+                <span className="envelope-stage" aria-hidden="true">
+                  <span className="envelope">
+                    <span className="envelope-insert"><Heart /></span>
+                    <span className="envelope-pocket" />
+                    <span className="envelope-flap">
+                      <span className="envelope-seal"><Heart /></span>
+                    </span>
+                  </span>
+                </span>
+                <span className="letter-action">
+                  <span className="letter-open">Abrir a carta</span>
+                  <span className="letter-close">Fechar a carta</span>
+                  <span className="letter-chevron" aria-hidden="true" />
+                </span>
+              </summary>
+              <div className="letter-sheet">
+                <div className="letter-body">
+                  <p>Meu amor,</p>
+                  <p>Quando penso no nosso reencontro, imagino aquele segundo em que a gente se vê no aeroporto e o resto fica baixinho. Tenho saudade até das coisas mais simples, de rir contigo e ficar do teu lado sem precisar dizer nada.</p>
+                  <p>Vou estar te esperando em Belém. Tô contando os segundos pra trocar a saudade por um abraço bem demorado.</p>
+                  <p className="signature">Até já, meu amor. <Heart /></p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <a className="wordmark" href="#inicio"><Heart /> Até o nosso abraço</a>
+          <p>Pelotas <span aria-hidden="true">↔</span> Belém</p>
+        </div>
+      </footer>
+    </>
   );
 }
