@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import "./letter.css";
 
 const easeOut = "cubic-bezier(.23, 1, .32, 1)";
 const easeInOut = "cubic-bezier(.77, 0, .175, 1)";
