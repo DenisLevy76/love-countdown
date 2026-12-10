@@ -1,7 +1,7 @@
 import Image from "next/image";
 import terminal from "./art/aeroporto.webp";
-import witches from "./art/bruxinhos.png";
-import witches2 from "./art/dasdasdaw.gif";
+import witches from "./art/bruxinhos.gif";
+import witches2 from "./art/dasdasdaw2.gif";
 // import library from "./art/biblioteca.webp";
 import flightSky from "./art/travessia.png";
 import luggage from "./art/mala-de-viagem.webp";
@@ -28,7 +28,8 @@ function JourneyItinerary() {
       <div className="itinerary-ground">
         <p className="itinerary-airline">Trecho de ônibus</p>
         <p>
-          {groundLeg.from.city}, {groundLeg.from.state} → {airports[groundLeg.to].city}, {airports[groundLeg.to].state}
+          {groundLeg.from.city}, {groundLeg.from.state} →{" "}
+          {airports[groundLeg.to].city}, {airports[groundLeg.to].state}
         </p>
       </div>
       <header className="itinerary-heading">
@@ -167,23 +168,23 @@ export default function Home() {
               </a>
             </div>
             <figure className="hero-art">
-              <Image
-                src={witches}
-                alt="Nós dois, ilustrados com nossos chapéus de bruxinho, abraçados no aeroporto"
-                sizes="(min-width: 64rem) 520px, (min-width: 44rem) 42vw, (min-width: 30rem) 335px, 76vw"
-                preload
-                quality={1}
-              />
+              <picture>
+                <source
+                  media="(width < 40rem)"
+                  srcSet={witches.src}
+                  width={witches.width}
+                  height={witches.height}
+                />
+                <Image
+                  src={witches2}
+                  alt="Nós dois, ilustrados com nossos chapéus de bruxinho, abraçados no aeroporto"
+                  unoptimized
+                  loading="eager"
+                  fetchPriority="high"
+                  className="md:scale-200"
+                />
+              </picture>
             </figure>
-
-            {/* <figure className="hero-art">
-              <Image
-                src={witches2}
-                alt="Nós dois, ilustrados com nossos chapéus de bruxinho, abraçados no aeroporto"
-                sizes="(min-width: 64rem) 520px, (min-width: 44rem) 42vw, (min-width: 30rem) 335px, 76vw"
-                preload
-              />
-            </figure> */}
           </div>
         </section>
 
@@ -238,8 +239,8 @@ export default function Home() {
                 A tua viagem <em>até aqui.</em>
               </h2>
               <p>
-                De ônibus de {groundLeg.from.city} até {airports[groundLeg.to].city}.
-                De lá, dois voos até Belém.
+                De ônibus de {groundLeg.from.city} até{" "}
+                {airports[groundLeg.to].city}. De lá, dois voos até Belém.
               </p>
             </div>
             <div className="journey-layout">
