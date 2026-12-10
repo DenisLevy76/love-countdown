@@ -264,6 +264,23 @@
   filter: drop-shadow(0 1.3rem 1.65rem #0906137d);
 }
 
+@media (width < 40rem) and (orientation: portrait) {
+  .hero-backdrop {
+    inset-block-start: auto;
+    height: clamp(28rem, 140vw, 39rem);
+    mask-image: linear-gradient(transparent, #000 30%);
+  }
+
+  .hero-backdrop img { object-position: 72% center; }
+
+  .hero-layout { gap: .25rem; }
+
+  .hero-art img {
+    width: min(127%, 34rem);
+    max-width: none;
+  }
+}
+
 .memories {
   position: relative;
   isolation: isolate;
@@ -769,13 +786,13 @@
 .letter-roses {
   inset-inline-end: -4%;
   inset-block-end: -4%;
-  width: clamp(7rem, 33vw, 22rem);
+  width: clamp(9rem, 37vw, 28rem);
 }
 
 .letter-ink {
   inset-inline-start: -4%;
   inset-block-end: -2%;
-  width: clamp(5.4rem, 21vw, 16rem);
+  width: clamp(7rem, 26vw, 20rem);
 }
 
 .letter-charm {
@@ -785,13 +802,31 @@
   width: clamp(6.65rem, 24vw, 14rem);
 }
 
+@media (width < 44rem) {
+  .letter-scene {
+    --envelope-width: min(84%, 28rem);
+  }
+
+  .letter-roses {
+    inset-inline-end: -2.5%;
+    inset-block-end: -2.5%;
+    width: clamp(9.5rem, 48vw, 17rem);
+  }
+
+  .letter-ink {
+    inset-inline-start: -2.5%;
+    inset-block-end: -.5%;
+    width: clamp(7rem, 33vw, 12rem);
+  }
+}
+
 @media (min-width: 44rem) {
   .letter-scene {
     padding-inline: min(8%, 6rem);
   }
 
-  .letter-roses { inset-inline-end: 1%; inset-block-end: 0; }
-  .letter-ink { inset-inline-start: 2%; inset-block-end: 5%; }
+  .letter-roses { inset-inline-end: 0; inset-block-end: -2%; }
+  .letter-ink { inset-inline-start: 0; inset-block-end: 2%; }
   .letter-charm { inset-inline-end: 7%; inset-block-start: -5%; }
 }
 

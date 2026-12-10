@@ -17,13 +17,13 @@ export default function LetterScene({ children }: { children: ReactNode }) {
         src={ink}
         alt=""
         className="letter-ink"
-        sizes="(min-width: 48rem) 240px, 27vw"
+        sizes="(width < 44rem) clamp(7rem, 33vw, 12rem), clamp(7rem, 26vw, 20rem)"
       />
       <Image
         src={roses}
         alt=""
         className="letter-roses"
-        sizes="(min-width: 48rem) 370px, 73vw"
+        sizes="(width < 44rem) clamp(9.5rem, 48vw, 17rem), clamp(9rem, 37vw, 28rem)"
       />
       {children}
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import portrait from "../public/imagem1.jpg";
 import costumes from "../public/imagem2.jpg";
 import kiss from "../public/imagem3.jpg";
@@ -34,6 +34,7 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
   const next = useRef<HTMLButtonElement>(null);
   const animations = useRef<Animation[]>([]);
   const closing = useRef(false);
+  const swipeStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
 
   function playPaperMotion(direction: PlaybackDirection) {
     if (
@@ -144,9 +145,30 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
 
   function turnSheet(direction: number) {
     if (closing.current) return;
+    if (document.activeElement?.closest(".letter-sheet")) {
+      next.current?.focus({ preventScroll: true });
+    }
     setActiveSheet(
       (current) => (current + direction + sheetCount) % sheetCount,
     );
+  }
+
+  function startSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch") return;
+    swipeStart.current = event.isPrimary
+      ? { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
+      : null;
+  }
+
+  function finishSwipe(event: PointerEvent<HTMLDivElement>) {
+    const start = swipeStart.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+    swipeStart.current = null;
+
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
+    turnSheet(dx < 0 ? 1 : -1);
   }
 
   function depth(sheet: number) {
@@ -175,6 +197,7 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
     modal.close();
     animations.current.forEach((animation) => animation.cancel());
     animations.current = [];
+    swipeStart.current = null;
     closing.current = false;
     setIsOpen(false);
     trigger.current?.focus({ preventScroll: true });
@@ -209,12 +232,6 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
         onKeyDown={(event) => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
           event.preventDefault();
-          if (
-            event.target instanceof HTMLElement &&
-            event.target.closest(".letter-sheet")
-          ) {
-            next.current?.focus({ preventScroll: true });
-          }
           turnSheet(event.key === "ArrowLeft" ? -1 : 1);
         }}
       >
@@ -232,7 +249,12 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
             >
               <span aria-hidden="true">×</span>
             </button>
-            <div className="letter-pages">
+            <div
+              className="letter-pages"
+              onPointerDown={startSwipe}
+              onPointerUp={finishSwipe}
+              onPointerCancel={() => { swipeStart.current = null; }}
+            >
               {pages.map((page, index) => (
                 <div
                   key={index}
@@ -274,6 +296,9 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
                   ? `Carta ${activeSheet + 1} de ${pages.length}`
                   : `Foto ${activeSheet - pages.length + 1} de ${photos.length}`}
               </p>
+              <span className="letter-swipe-hint">
+                Deslize para os lados para virar a folha.
+              </span>
               <button
                 ref={next}
                 type="button"

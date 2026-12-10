@@ -182,6 +182,11 @@ html:has(.letter-dialog[open]) {
   isolation: isolate;
 }
 
+.letter-pages,
+.letter-body {
+  touch-action: pan-y pinch-zoom;
+}
+
 .letter-sheet {
   display: grid;
   grid-area: 1 / 1;
@@ -277,6 +282,37 @@ html:has(.letter-dialog[open]) {
   color: var(--starlight);
   font: 1.13rem/1 var(--font-sans), sans-serif;
   cursor: pointer;
+}
+
+.letter-swipe-hint { display: none; }
+
+@media (pointer: coarse) and ((width < 44rem) or (height <= 30rem)) {
+  .letter-pages-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .letter-pages-nav [role="status"],
+  .letter-pages-nav button:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .letter-swipe-hint {
+    display: block;
+    color: var(--night-text);
+    font-size: .78rem;
+    text-align: center;
+  }
 }
 
 .letter-fold {
