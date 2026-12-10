@@ -1,0 +1,80 @@
+import Image from "next/image";
+import localFont from "next/font/local";
+import type { ReactNode } from "react";
+import roses from "./art/rosas.webp";
+import ink from "./art/tinteiro.webp";
+
+const handwriting = localFont({
+  src: "./fonts/kalam.woff2",
+  variable: "--font-handwriting",
+  weight: "400",
+});
+
+export default function LetterScene({ children }: { children: ReactNode }) {
+  return (
+    <div className="letter-scene">
+      <Image
+        src={ink}
+        alt=""
+        className="letter-ink"
+        sizes="(min-width: 48rem) 240px, 27vw"
+      />
+      <Image
+        src={roses}
+        alt=""
+        className="letter-roses"
+        sizes="(min-width: 48rem) 370px, 73vw"
+      />
+      {children}
+    </div>
+  );
+}
+
+function LetterPage({ children }: { children: ReactNode }) {
+  return (
+    <div className={`letter-body ${handwriting.variable}`} tabIndex={0}>
+      {children}
+    </div>
+  );
+}
+
+export const letterMessagePages = [
+  <LetterPage key="reencontro">
+    <h3>Meu amor,</h3>
+    <p>nem acredito que vamos viver tudo isso de novo!</p>
+    <p>
+      Aquele momento de ver tantas pessoas saindo pela porta, enquanto meus
+      olhos procuram pela única que realmente importa. Aquele nervosismo que faz
+      o coração acelerar e o tempo parecer parado, como se a hora nunca fosse
+      chegar.
+    </p>
+  </LetterPage>,
+  <LetterPage key="chegada">
+    <p>
+      Até que, finalmente, você aparece. E, de repente, todas as outras pessoas
+      parecem desaparecer. No meio de tanta gente, só consigo enxergar você. A
+      pessoa que eu tanto esperava, que eu tanto queria ter por perto,
+      finalmente vindo na minha direção. ❤️
+    </p>
+  </LetterPage>,
+  <LetterPage key="abraço">
+    <p>
+      Vou estar te esperando em Belém, contando os segundos para te ver, te
+      encher de beijinhos e te dar aquele abraço demorado, sem pressa de soltar.
+      Poder te ter pertinho de mim, sem uma tela nos separando, sem precisar
+      desejar que o tempo passe mais devagar a cada despedida.
+    </p>
+  </LetterPage>,
+  <LetterPage key="carinho">
+    <p>
+      Mal posso esperar para transformar toda essa saudade em carinho,
+      aproveitar os nossos momentos juntos e encontrar felicidade até nas
+      pequenas coisas da rotina, simplesmente por ter você ao meu lado.
+    </p>
+    <p>
+      Que delícia saber que, daqui a pouquinho, a distância vai dar lugar ao
+      nosso abraço novamente.
+    </p>
+    <p className="signature">Te amo muito, minha vida! ❤️</p>
+  </LetterPage>,
+];

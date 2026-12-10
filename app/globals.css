@@ -245,16 +245,14 @@ em { color: var(--rose-light); font-weight: 400; }
   display: grid;
   min-width: 0;
   justify-items: center;
-  align-items: end;
+  margin-inline: calc(-.75 * var(--gutter));
+  margin-block-end: -1.3rem;
   pointer-events: none;
 }
 
 .hero-art img {
-  width: auto;
-  max-width: min(100%, 26rem);
+  width: min(100%, 30rem); 
   height: auto;
-  max-height: 31rem;
-  object-fit: contain;
   filter: drop-shadow(0 1.3rem 1.65rem #0906137d);
 }
 
@@ -278,8 +276,7 @@ em { color: var(--rose-light); font-weight: 400; }
 .letter-copy h2,
 .journey-title h2 { margin-block: .8rem 1rem; }
 
-.memory-copy h2 em,
-.letter-copy h2 em { display: block; }
+.memory-copy h2 em { display: block; }
 
 .memory-copy > p:last-of-type, .letter-copy > p:last-of-type {
   max-width: 33ch;
@@ -292,7 +289,7 @@ em { color: var(--rose-light); font-weight: 400; }
   margin-inline: calc(-.46 * var(--gutter));
 }
 
-.memory-art img, .memory-photos img, .letter-photo img {
+.memory-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -300,62 +297,41 @@ em { color: var(--rose-light); font-weight: 400; }
 
 .memory-art img { aspect-ratio: 1.42; }
 
-.memory-photos {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: start;
-  gap: .5rem;
-  margin: 1.65rem 0 .5rem .25rem;
-}
-
-.memory-photos figure, .letter-photo {
-  padding: .32rem .32rem .8rem;
-  background: #f2dfc9;
-  box-shadow: 0 .5rem 1rem #06040c61;
-}
-
-.memory-photos figure {
-  width: min(31%, 8rem);
-  aspect-ratio: .94;
-  transform: rotate(-7deg);
-}
-
-.memory-photos figure:nth-child(2) { transform: translateY(.6rem) rotate(8deg); }
-
 .journey {
   --journey-ground: #1b1929;
-  background: var(--journey-ground);
+  position: relative;
+  overflow: clip;
+  background: radial-gradient(ellipse at 69% 15%, #242039, var(--journey-ground) 68%);
   border-block: 1px solid #594054;
 }
 
-.journey-banner {
+.journey-stage {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  overflow: clip;
-  background: linear-gradient(#14152a, var(--journey-ground));
+  width: min(calc(100% - 2 * var(--gutter)), 84rem);
+  padding-block-end: clamp(3.5rem, 7vw, 6.4rem);
 }
 
 .journey-art {
+  display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(#000 81%, transparent);
+  mask-image: linear-gradient(#000 77%, transparent);
 }
 
 .journey-title {
   position: relative;
-  margin-block-start: clamp(-1.5rem, -3vw, -.8rem);
-  padding-block: .65rem 1.9rem;
+  margin-block-start: -.8rem;
+  padding-block: .1rem 1.35rem;
 }
 
 .journey-title h2 em { white-space: nowrap; }
 .journey-title p:last-child { color: var(--night-text); }
 
 .journey-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 1.75rem;
-  padding-block: .4rem clamp(3.5rem, 7vw, 6.4rem);
+  gap: 1.4rem;
 }
 
 .route-map {
@@ -378,6 +354,15 @@ em { color: var(--rose-light); font-weight: 400; }
   width: 100%;
   height: auto;
   max-height: 27.5rem;
+}
+
+.route-map-compass {
+  position: absolute;
+  inset-inline-start: 2%;
+  inset-block-end: 3%;
+  width: min(24%, 9rem);
+  height: auto;
+  pointer-events: none;
 }
 
 .route-map-key {
@@ -503,25 +488,12 @@ em { color: var(--rose-light); font-weight: 400; }
 
 .itinerary-airline span { margin-inline: .14rem; }
 
-.itinerary-seal {
-  position: relative;
-  display: grid;
+.itinerary-luggage {
   flex: 0 0 auto;
-  width: 2.5rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid #d7a2808c;
-  border-radius: 50%;
-  color: var(--starlight);
-  font: 1.55rem/1 Georgia, serif;
-}
-
-.itinerary-seal::after {
-  position: absolute;
-  inset: .16rem .12rem auto auto;
-  color: var(--starlight);
-  font: .57rem/1 var(--font-sans), sans-serif;
-  content: "✦";
+  width: clamp(3.25rem, 6vw, 4rem);
+  height: auto;
+  margin-block: -1.75rem .4rem;
+  pointer-events: none;
 }
 
 .itinerary-days {
@@ -719,43 +691,77 @@ em { color: var(--rose-light); font-weight: 400; }
 
 .letter-layout {
   display: grid;
-  gap: 2.5rem;
-  align-items: center;
+  justify-items: center;
+  gap: .65rem;
+  text-align: center;
 }
 
-.letter-photo {
-  width: 6rem;
-  aspect-ratio: .94;
-  margin-block-start: 1.2rem;
-  transform: rotate(-8deg);
-}
+.letter-copy .eyebrow { justify-content: center; }
+.letter-copy h2 { text-wrap: balance; }
+.letter-copy p:last-of-type { margin-inline: auto; }
 
 .letter-scene {
   position: relative;
   isolation: isolate;
   display: grid;
+  width: min(100%, 64rem);
   place-items: center;
-  min-width: 0;
-  min-height: 13rem;
-  padding-block: .75rem 1.65rem;
+  min-height: clamp(16rem, 39vw, 28.5rem);
+  padding-block: .85rem 1.55rem;
 }
 
 .letter-scene::before {
   position: absolute;
   z-index: -2;
-  inset: -16% -14% -23%;
-  background: radial-gradient(ellipse, #81516685, #20152500 67%);
+  inset: -6% -6% -16%;
+  background: radial-gradient(ellipse, #76486480, #20152500 67%);
   content: "";
 }
 
-.letter-roses {
+.letter-scene .envelope-trigger {
+  width: min(100%, 36rem);
+}
+
+.letter-roses,
+.letter-ink,
+.letter-charm {
   position: absolute;
-  z-index: 1;
-  inset-inline-end: -9%;
-  inset-block-end: -10%;
-  width: min(57%, 25rem);
   height: auto;
   pointer-events: none;
+}
+
+.letter-roses,
+.letter-ink {
+  z-index: 3;
+}
+
+.letter-roses {
+  inset-inline-end: -4%;
+  inset-block-end: -4%;
+  width: clamp(7rem, 33vw, 22rem);
+}
+
+.letter-ink {
+  inset-inline-start: -4%;
+  inset-block-end: -2%;
+  width: clamp(5.4rem, 21vw, 16rem);
+}
+
+.letter-charm {
+  z-index: 1;
+  inset-inline-end: -2%;
+  inset-block-start: -13%;
+  width: clamp(6.65rem, 24vw, 14rem);
+}
+
+@media (min-width: 44rem) {
+  .letter-scene {
+    padding-inline: min(8%, 6rem);
+  }
+
+  .letter-roses { inset-inline-end: 1%; inset-block-end: 0; }
+  .letter-ink { inset-inline-start: 2%; inset-block-end: 5%; }
+  .letter-charm { inset-inline-end: 7%; inset-block-start: -5%; }
 }
 
 .site-footer { border-top: 1px solid var(--night-line); background: var(--night-deep); }
@@ -788,6 +794,23 @@ em { color: var(--rose-light); font-weight: 400; }
   .header-inner nav a { padding-inline: .25rem; }
 }
 
+@media (min-width: 44rem), (orientation: landscape) and (min-width: 34rem) and (max-height: 32rem) {
+  .hero-art {
+    position: relative;
+    align-self: stretch;
+    margin-inline: calc(-.9 * var(--gutter)) calc(-1 * var(--gutter));
+    margin-block-end: 0;
+  }
+
+  .hero-art img {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    margin-inline: auto;
+    translate: 0 -44%;
+  }
+}
+
 @media (min-width: 44rem) {
   .hero::after {
     background: linear-gradient(90deg, #100f1be8, #15111d9e 37%, #14101a00 76%), linear-gradient(0deg, var(--night) 0%, #15102008 27%, #100e19a1 100%);
@@ -802,74 +825,65 @@ em { color: var(--rose-light); font-weight: 400; }
   }
 
   .hero h1 { font-size: clamp(3.7rem, 7.65vw, 7.05rem); text-wrap: initial; }
-  .hero-art { align-self: end; margin: 0 -11% -1.6rem -6%; }
-  .hero-art img { width: min(100%, 32.5rem); max-width: 100%; height: auto; max-height: min(46rem, 80svh); }
 
   .memories-layout { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(1.8rem, 5.5vw, 5rem); }
   .memory-art { order: 0; margin-inline: 0 calc(-.48 * var(--gutter)); }
   .memory-art img { aspect-ratio: 1.5; }
-  .memory-photos { margin-top: 1.9rem; }
 
   .route-map-caption { padding: .78rem .9rem .67rem; }
 
-  .letter-layout { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(1.8rem, 5vw, 4.5rem); }
-  .letter-photo { width: 8.2rem; margin-block-start: 1.6rem; }
-  .letter-scene { min-height: 20rem; }
-  .letter-roses { width: min(69%, 25rem); }
 }
 
-@container boarding-pass (min-width: 34rem) {
-  .itinerary-days {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1rem;
-  }
+@media (width < 60rem) {
+  @container boarding-pass (min-width: 34rem) {
+    .itinerary-days {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
 
-  .itinerary-days li + li {
-    padding-inline-start: 1rem;
-    border-top: 0;
-    border-inline-start: 1px solid var(--night-line);
-  }
+    .itinerary-days li + li {
+      padding-inline-start: 1rem;
+      border-top: 0;
+      border-inline-start: 1px solid var(--night-line);
+    }
 
-  .itinerary-footer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 1.35rem;
-  }
+    .itinerary-footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.35rem;
+    }
 
-  .journey-times { margin: 0; }
+    .journey-times { margin: 0; }
+  }
 }
 
 @media (min-width: 52rem) {
-  .journey-banner {
-    grid-template-rows: 1fr;
-    align-items: center;
-    min-height: clamp(24rem, 34vw, 35rem);
-  }
-
   .journey-art {
     position: absolute;
-    z-index: -1;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: auto;
-    max-width: 76%;
-    height: 100%;
-    object-fit: contain;
-    object-position: right center;
-    mask-image: linear-gradient(to right, transparent, #000 24%), linear-gradient(#000 83%, transparent);
-    mask-composite: intersect;
+    inset: 0 0 auto;
   }
 
-  .journey-title { margin-block-start: 0; padding-block: 3rem; }
+  .journey-title {
+    display: grid;
+    align-content: center;
+    width: fit-content;
+    min-height: clamp(21.5rem, 29vw, 38rem);
+    margin: 0;
+    padding-block: 2rem;
+  }
+
   .journey-title h2 { max-width: 11ch; }
+}
 
+@media (min-width: 60rem) {
   .journey-layout {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-    gap: clamp(1.4rem, 4vw, 3.85rem);
-    align-items: center;
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr);
+    gap: clamp(1.2rem, 3vw, 2.8rem);
   }
+
+  .itinerary { align-self: start; }
 }
 
 @media (min-width: 64rem) {
@@ -879,8 +893,6 @@ em { color: var(--rose-light); font-weight: 400; }
   .hero-copy { max-width: 40rem; }
   .hero-description { max-width: 38ch; }
   .arrival { font-size: .83rem; }
-  .hero-art { margin-inline: -5% -4%; }
-  .hero-art img { width: min(100%, 34rem); max-height: min(48rem, 82svh); }
   .memory-art { margin-top: -1.6rem; }
 }
 
@@ -919,8 +931,7 @@ em { color: var(--rose-light); font-weight: 400; }
   .countdown-unit { gap: .1rem; }
   .countdown-value { font-size: clamp(1.7rem, 4.1vw, 2.7rem); }
   .arrival { margin-block: .42rem 0; font-size: .71rem; }
-  .hero-art { align-self: end; margin: 0 -5% 0 0; }
-  .hero-art img { width: auto; max-width: 100%; max-height: 71svh; }
+  .hero-art img { translate: 0 -50%; }
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 44rem) {

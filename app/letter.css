@@ -28,6 +28,7 @@
 }
 
 .envelope {
+  --envelope-pocket-point: .52;
   position: relative;
   display: block;
   width: 100%;
@@ -47,7 +48,7 @@
   border-top-width: 0;
   border-radius: inherit;
   background: linear-gradient(150deg, #d6999c, #b87586 55%, #ce9196);
-  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 50% calc(var(--envelope-pocket-point, .52) * 100%), 100% 0, 100% 100%, 0 100%);
 }
 
 .envelope-pocket::after {
@@ -128,21 +129,26 @@ html:has(.letter-dialog[open]) {
   height: 100dvh;
   max-height: none;
   margin: 0;
-  padding:
-    max(1rem, env(safe-area-inset-top))
-    max(1rem, env(safe-area-inset-right))
-    max(1rem, env(safe-area-inset-bottom))
-    max(1rem, env(safe-area-inset-left));
+  padding: 0;
   overflow: clip;
   border: 0;
   background: transparent;
   color: var(--ink);
 }
 
-.letter-dialog[open] {
+.letter-paper-layer {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  pointer-events: none;
 }
 
 .letter-dialog::backdrop {
@@ -156,41 +162,133 @@ html:has(.letter-dialog[open]) {
   pointer-events: none;
 }
 
-.letter-pocket-mask {
-  position: fixed;
-  z-index: 2;
-  inset: auto;
-  border-radius: .24rem;
-  opacity: 0;
-  pointer-events: none;
-}
-
 .letter-paper {
+  --fan-offset: clamp(.55rem, 3.4vw, 1.15rem);
   position: relative;
   z-index: 1;
   display: grid;
-  width: min(100%, 31rem);
-  max-height: 100%;
-  grid-template-rows: auto minmax(0, 1fr);
+  width: min(calc(100% - 2rem), 29rem);
+  height: min(calc(100% - 1.3rem), 30.5rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: .72rem;
+  transform-origin: top left;
+  pointer-events: auto;
+}
+
+.letter-pages {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+  isolation: isolate;
+}
+
+.letter-sheet {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid #cfab9d;
   border-radius: .3rem;
   background: #fff0e3;
   color-scheme: light;
-  box-shadow: inset 0 .24rem #eac9bd, 0 1.2rem 3rem #321b224d;
-  transform-origin: top left;
+  box-shadow: inset 0 .21rem #eac9bd, 0 .55rem 1.25rem #160b18a1;
+  transform-origin: 50% 77%;
+  transition: transform 290ms var(--letter-ease), opacity 210ms var(--letter-ease);
+}
+
+.letter-sheet[data-depth="0"] {
+  z-index: 4;
+  transform: none;
+}
+
+.letter-sheet[data-depth="1"] {
+  z-index: 3;
+  opacity: .97;
+  transform: translate(calc(-1 * var(--fan-offset)), -.42rem) rotate(-5deg) scale(.97);
+}
+
+.letter-sheet[data-depth="2"] {
+  z-index: 2;
+  opacity: .89;
+  transform: translate(var(--fan-offset), -.65rem) rotate(5deg) scale(.96);
+}
+
+.letter-sheet[data-depth="3"] {
+  z-index: 1;
+  opacity: .81;
+  transform: translate(.13rem, -.96rem) rotate(-1.7deg) scale(.94);
+}
+
+.letter-sheet[data-depth="4"] {
+  z-index: 0;
+  opacity: 0;
+  transform: translateY(-.96rem) scale(.94);
+}
+
+.letter-polaroid {
+  padding: clamp(.65rem, 2.7vw, 1rem);
+  padding-block-end: clamp(1.4rem, 5vw, 2.2rem);
+  background: #fff7ea;
+}
+
+.letter-polaroid-image {
+  position: relative;
+  min-height: 0;
+  background: #ede0d7;
+}
+
+.letter-polaroid-image img {
+  object-fit: contain;
+}
+
+.letter-pages-nav {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  justify-self: center;
+  gap: .68rem;
+  padding: .19rem;
+  border: 1px solid #e3aaaa71;
+  background: #2d1b30;
+  color: var(--paper);
+}
+
+.letter-pages-nav p {
+  min-width: 5.65rem;
+  color: var(--paper);
+  font-size: .78rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.letter-pages-nav button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #cc928372;
+  background: #482a41;
+  color: var(--starlight);
+  font: 1.13rem/1 var(--font-sans), sans-serif;
+  cursor: pointer;
 }
 
 .letter-fold {
   position: absolute;
-  z-index: 2;
+  z-index: 10;
   inset: 0;
   display: grid;
   justify-items: center;
   align-items: start;
   padding-top: .9rem;
   border: 1px solid #c7a28d;
-  border-radius: inherit;
+  border-radius: .3rem;
   background: linear-gradient(#fff7eb, #f6e0cf);
   box-shadow: inset 0 0 0 .4rem #fff7eb, inset 0 0 0 .46rem #ddbaab;
   opacity: 0;
@@ -198,12 +296,14 @@ html:has(.letter-dialog[open]) {
 }
 
 .letter-dismiss {
+  position: absolute;
+  z-index: 7;
+  inset: .5rem .5rem auto auto;
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
-  justify-self: end;
   place-items: center;
-  margin: .65rem .65rem 0;
+  margin: 0;
   padding: 0;
   border: 1px solid #d3aca1;
   border-radius: 50%;
@@ -227,16 +327,21 @@ html:has(.letter-dialog[open]) {
   .letter-dismiss:hover {
     background: var(--blush);
   }
+
+  .letter-pages-nav button:hover {
+    background: #633b55;
+  }
 }
 
 .letter-body {
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 0 clamp(1.25rem, 5vw, 2.65rem) clamp(1.5rem, 5vw, 2.65rem);
+  padding: clamp(1.9rem, 5vw, 2.65rem) clamp(1rem, 5vw, 2.65rem) clamp(1.3rem, 5vw, 2.65rem);
   color: var(--muted);
-  font-size: .98rem;
-  line-height: 1.7;
+  font-family: var(--font-handwriting), cursive;
+  font-size: clamp(1.08rem, 2.9vw, 1.19rem);
+  line-height: 1.45;
   text-align: left;
 }
 
@@ -247,10 +352,12 @@ html:has(.letter-dialog[open]) {
 
 .letter-body h3 {
   margin-bottom: .85rem;
+  padding-inline-end: 2.65rem;
   color: var(--berry-dark);
-  font-size: clamp(1.8rem, 4vw, 2.25rem);
-  font-style: italic;
-  line-height: 1.15;
+  font-family: inherit;
+  font-size: clamp(1.4rem, 4.2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 .letter-body p + p {
@@ -259,36 +366,34 @@ html:has(.letter-dialog[open]) {
 
 @media (prefers-reduced-motion: reduce) {
   .letter-envelope .envelope-flap,
-  .letter-envelope .envelope-seal {
+  .letter-envelope .envelope-seal,
+  .letter-sheet {
     transition: none !important;
   }
 }
 
 .signature {
   color: var(--berry-dark);
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.2rem;
-  font-style: italic;
+  font-size: 1.22em;
 }
 
-@media (orientation: landscape) and (max-height: 30rem) {
+@media (max-width: 23rem), (orientation: landscape) and (max-height: 30rem) {
   .letter-paper {
-    grid-template-rows: minmax(0, 1fr);
-  }
-
-  .letter-dismiss {
-    position: absolute;
-    z-index: 3;
-    inset: .55rem .55rem auto auto;
-    margin: 0;
+    width: min(calc(100% - .75rem), 31rem);
   }
 
   .letter-body {
-    padding-block-start: 1.15rem;
+    padding: 1.1rem .85rem .85rem;
+    font-size: 1rem;
+    line-height: 1.35;
   }
 
   .letter-body h3 {
-    padding-inline-end: 2.75rem;
+    margin-block-end: .5rem;
+  }
+
+  .letter-body p + p {
+    margin-block-start: .5rem;
   }
 }
 

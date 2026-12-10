@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import compass from "./art/bussola.webp";
 import { airports, formatTime, legLabel, legs } from "./itinerary";
 // Natural Earth 1:110m, public domain. Outlines are projected into the map's viewBox.
 import outlines from "./route-map-outlines.json";
@@ -62,6 +64,7 @@ export default function RouteMap() {
             </g>
           ))}
         </svg>
+        <Image src={compass} alt="" className="route-map-compass" sizes="(min-width: 52rem) 144px, 25vw" />
       </div>
       <figcaption className="route-map-caption">
         <div className="map-leg-controls" role="group" aria-label="Destacar um trecho no mapa">

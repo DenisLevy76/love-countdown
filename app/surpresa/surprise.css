@@ -1,0 +1,70 @@
+.surprise-intro {
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding:
+    max(2rem, env(safe-area-inset-top))
+    var(--gutter)
+    max(2.4rem, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 50% 59%, #382238, #201526 48%, var(--night-deep) 82%);
+  overflow: clip;
+  text-align: center;
+}
+
+.surprise-reveal[hidden], .surprise-paper {
+  display: none;
+}
+
+.surprise-reveal #hero-title:focus {
+  outline: none;
+}
+
+html:has(.surprise[data-phase="opening"]) {
+  overflow: hidden;
+  scroll-behavior: auto;
+}
+
+.surprise[data-phase="opening"] .surprise-reveal-layer {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.surprise[data-phase="opening"] .surprise-reveal {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--night);
+}
+
+.surprise[data-phase="opening"] .surprise-paper {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff0e3;
+  color: var(--berry-dark);
+}
+
+.surprise-paper span {
+  font: clamp(1.8rem, 7vw, 3rem)/1 Georgia, serif;
+}
+
+@media (orientation: landscape) and (max-height: 30rem) {
+  .surprise-intro {
+    padding-block: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .surprise-intro .letter-scene {
+    min-height: 0;
+    padding-block: .5rem;
+  }
+
+  .surprise-intro .envelope-trigger {
+    width: min(100%, 28rem, 110svh);
+  }
+}
