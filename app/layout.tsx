@@ -10,15 +10,24 @@ const sans = localFont({
 
 const display = localFont({
   src: [
-    { path: "./fonts/playfair-display.woff2", style: "normal", weight: "400 600" },
-    { path: "./fonts/playfair-display-italic.woff2", style: "italic", weight: "400 600" },
+    {
+      path: "./fonts/playfair-display.woff2",
+      style: "normal",
+      weight: "400 600",
+    },
+    {
+      path: "./fonts/playfair-display-italic.woff2",
+      style: "italic",
+      weight: "400 600",
+    },
   ],
   variable: "--font-display",
 });
 
 export const metadata: Metadata = {
   title: "Até o nosso abraço",
-  description: "De Pelotas a Belém, uma contagem regressiva para o nosso reencontro.",
+  description:
+    "De Candiota a Belém, uma contagem regressiva para o nosso reencontro.",
 };
 
 export const viewport: Viewport = {

@@ -3,6 +3,7 @@ import together from "../public/imagem1.jpg";
 import costumes from "../public/imagem2.jpg";
 import kiss from "../public/imagem3.jpg";
 import Countdown from "./countdown";
+import FlightAwareLink from "./flight-aware-link";
 import LetterEnvelope from "./letter-envelope";
 
 const travel = {
@@ -38,7 +39,11 @@ function duration(start: string, end: string) {
 }
 
 function Heart({ className = "" }: { className?: string }) {
-  return <span className={`heart ${className}`} aria-hidden="true">♥</span>;
+  return (
+    <span className={`heart ${className}`} aria-hidden="true">
+      ♥
+    </span>
+  );
 }
 
 export default function Home() {
@@ -47,7 +52,9 @@ export default function Home() {
       <header className="site-header" id="inicio">
         <div className="shell header-inner">
           <a className="wordmark" href="#inicio">
-            <span className="wordmark-mark"><Heart /></span>
+            <span className="wordmark-mark">
+              <Heart />
+            </span>
             Até o nosso abraço
           </a>
           <nav aria-label="Navegação principal">
@@ -59,12 +66,19 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="hero shell" id="reencontro" aria-labelledby="hero-title">
+        <section
+          className="hero shell"
+          id="reencontro"
+          aria-labelledby="hero-title"
+        >
           <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">De Pelotas a Belém</p>
-            <h1 id="hero-title">Nosso <em>reencontro.</em></h1>
+            <p className="eyebrow hero-eyebrow">De Candiota a Belém</p>
+            <h1 id="hero-title">
+              Nosso <em>reencontro.</em>
+            </h1>
             <p className="hero-description">
-              A saudade já tem hora pra acabar. Tô contando os segundos pra te ter aqui e te abraçar de novo.
+              A saudade já tem hora pra acabar. Tô contando os segundos pra te
+              ter aqui e te abraçar de novo.
             </p>
             <h2 className="countdown-heading">Faltam para o nosso abraço</h2>
             <Countdown arrival={travel.arrival} />
@@ -73,7 +87,9 @@ export default function Home() {
               <time dateTime={travel.arrival}>
                 {localDate.format(new Date(travel.arrival))}{" "}
                 <span className="arrival-local">
-                  <span aria-hidden="true">· </span>{formatTime(travel.arrival)} <span className="arrival-zone">em Belém</span>
+                  <span aria-hidden="true">· </span>
+                  {formatTime(travel.arrival)}{" "}
+                  <span className="arrival-zone">em Belém</span>
                 </span>
               </time>
             </p>
@@ -87,7 +103,9 @@ export default function Home() {
             <span className="sparkle sparkle-left" aria-hidden="true" />
             <span className="sparkle sparkle-top" aria-hidden="true" />
             <span className="sparkle sparkle-small" aria-hidden="true" />
-            <span className="art-heart" aria-hidden="true">♡</span>
+            <span className="art-heart" aria-hidden="true">
+              ♡
+            </span>
             <figure className="postcard">
               <div className="postcard-photo">
                 <Image
@@ -95,32 +113,48 @@ export default function Home() {
                   alt="Nós dois juntinhos, lado a lado"
                   fill
                   preload
-                  sizes="(min-width: 75rem) 384px, (min-width: 48rem) 35vw, (min-width: 30rem) 335px, 77vw"
+                  fetchPriority="high"
+                  quality={95}
+                  sizes="(min-width: 75rem) 700px, (min-width: 48rem) 58vw, (min-width: 30rem) 540px, 135vw"
                 />
               </div>
-              <figcaption>Meu lugar é do teu lado.</figcaption>
+              <figcaption>Meu lugar é do seu lado.</figcaption>
             </figure>
             <div className="postmark" aria-hidden="true">
-              <span>PELOTAS</span>
+              <span>CANDIOTA</span>
               <Heart />
               <span>BELÉM</span>
             </div>
           </div>
         </section>
 
-        <section className="journey" id="viagem" aria-labelledby="journey-title">
+        <section
+          className="journey"
+          id="viagem"
+          aria-labelledby="journey-title"
+        >
           <div className="shell">
             <div className="section-heading">
-              <p className="eyebrow"><span aria-hidden="true">✈︎</span> Cartão de embarque</p>
-              <h2 id="journey-title">A tua viagem <em>até aqui.</em></h2>
+              <p className="eyebrow">
+                <span aria-hidden="true">✈︎</span> Cartão de embarque
+              </p>
+              <h2 id="journey-title">
+                A tua viagem <em>até aqui.</em>
+              </h2>
             </div>
             <div className="ticket">
               <div className="ticket-top">
-                <p>LATAM <span>·</span> Ida</p>
                 <p>
-                  <time dateTime={travel.departure}>{shortDate.format(new Date(travel.departure))}</time>
+                  LATAM <span>·</span> Ida
+                </p>
+                <p>
+                  <time dateTime={travel.departure}>
+                    {shortDate.format(new Date(travel.departure))}
+                  </time>
                   {" → "}
-                  <time dateTime={travel.arrival}>{shortDate.format(new Date(travel.arrival))}</time>
+                  <time dateTime={travel.arrival}>
+                    {shortDate.format(new Date(travel.arrival))}
+                  </time>
                 </p>
               </div>
 
@@ -130,11 +164,15 @@ export default function Home() {
                   <h3>PET</h3>
                   <p className="stop-city">Pelotas, RS</p>
                   <p className="stop-airport">João Simões Lopes Neto</p>
-                  <time dateTime={travel.departure}>{formatTime(travel.departure)}</time>
+                  <time dateTime={travel.departure}>
+                    {formatTime(travel.departure)}
+                  </time>
                 </div>
                 <div className="ticket-leg">
                   <p>Voo 4745</p>
-                  <span className="route-line" aria-hidden="true">✈︎</span>
+                  <span className="route-line" aria-hidden="true">
+                    ✈︎
+                  </span>
                   <p>{duration(travel.departure, travel.connectionArrival)}</p>
                 </div>
                 <div className="ticket-stop">
@@ -143,14 +181,20 @@ export default function Home() {
                   <p className="stop-city">Guarulhos, SP</p>
                   <p className="stop-airport">Aeroporto de Guarulhos</p>
                   <p className="connection-times">
-                    <time dateTime={travel.connectionArrival}>{formatTime(travel.connectionArrival)}</time>
+                    <time dateTime={travel.connectionArrival}>
+                      {formatTime(travel.connectionArrival)}
+                    </time>
                     <span aria-label="até"> → </span>
-                    <time dateTime={travel.connectionDeparture}>{formatTime(travel.connectionDeparture)}</time>
+                    <time dateTime={travel.connectionDeparture}>
+                      {formatTime(travel.connectionDeparture)}
+                    </time>
                   </p>
                 </div>
                 <div className="ticket-leg">
                   <p>Voo 3226</p>
-                  <span className="route-line" aria-hidden="true">✈︎</span>
+                  <span className="route-line" aria-hidden="true">
+                    ✈︎
+                  </span>
                   <p>{duration(travel.connectionDeparture, travel.arrival)}</p>
                 </div>
                 <div className="ticket-stop ticket-destination">
@@ -158,40 +202,93 @@ export default function Home() {
                   <h3>BEL</h3>
                   <p className="stop-city">Belém, PA</p>
                   <p className="stop-airport">Val de Cans</p>
-                  <time dateTime={travel.arrival}>{formatTime(travel.arrival)}</time>
+                  <time dateTime={travel.arrival}>
+                    {formatTime(travel.arrival)}
+                  </time>
                 </div>
               </div>
 
               <div className="ticket-bottom">
-                <p>Conexão de <strong>{duration(travel.connectionArrival, travel.connectionDeparture)}</strong> com troca de aeronave</p>
-                <p>Tempo total <strong>{duration(travel.departure, travel.arrival)}</strong></p>
+                <dl className="ticket-summary">
+                  <div>
+                    <dt>Conexão</dt>
+                    <dd>
+                      <strong>
+                        {duration(
+                          travel.connectionArrival,
+                          travel.connectionDeparture,
+                        )}
+                      </strong>
+                      <span>Troca de aeronave</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Tempo total</dt>
+                    <dd>
+                      <strong>
+                        {duration(travel.departure, travel.arrival)}
+                      </strong>
+                    </dd>
+                  </div>
+                </dl>
+                <FlightAwareLink switchAt={travel.connectionArrival} />
               </div>
             </div>
           </div>
         </section>
 
-        <section className="letter shell" id="carta" aria-labelledby="letter-title">
+        <section
+          className="letter shell"
+          id="carta"
+          aria-labelledby="letter-title"
+        >
           <div className="letter-copy">
-            <p className="eyebrow"><Heart /> Para você</p>
-            <h2 id="letter-title">Uma carta <em>pra ti.</em></h2>
+            <p className="eyebrow">
+              <Heart /> Para você
+            </p>
+            <h2 id="letter-title">
+              Uma carta <em>pra ti.</em>
+            </h2>
             <LetterEnvelope>
               <div className="letter-body" tabIndex={0}>
                 <h3 id="letter-greeting">Meu amor,</h3>
-                <p>Quando penso no nosso reencontro, imagino aquele segundo em que a gente se vê no aeroporto e o resto fica baixinho. Tenho saudade até das coisas mais simples, de rir contigo e ficar do teu lado sem precisar dizer nada.</p>
-                <p>Vou estar te esperando em Belém. Tô contando os segundos pra trocar a saudade por um abraço bem demorado.</p>
-                <p className="signature">Até já, meu amor. <Heart /></p>
+                <p>
+                  Quando penso no nosso reencontro, imagino aquele segundo em
+                  que a gente se vê no aeroporto e o resto fica baixinho. Tenho
+                  saudade até das coisas mais simples, de rir contigo e ficar do
+                  teu lado sem precisar dizer nada.
+                </p>
+                <p>
+                  Vou estar te esperando em Belém. Tô contando os segundos pra
+                  trocar a saudade por um abraço bem demorado.
+                </p>
+                <p className="signature">
+                  Até já, meu amor. <Heart />
+                </p>
               </div>
             </LetterEnvelope>
           </div>
           <div className="letter-photos">
             <figure className="snapshot snapshot-first">
               <div className="snapshot-photo">
-                <Image src={costumes} alt="Nós dois de chapéu de bruxo, em frente ao espelho" fill sizes="(min-width: 75rem) 218px, (min-width: 48rem) 24vw, (min-width: 28rem) 190px, 43vw" />
+                <Image
+                  src={costumes}
+                  alt="Nós dois de chapéu de bruxo, em frente ao espelho"
+                  fill
+                  quality={95}
+                  sizes="(min-width: 75rem) 320px, (min-width: 48rem) 32vw, (min-width: 28rem) 280px, 58vw"
+                />
               </div>
             </figure>
             <figure className="snapshot snapshot-second">
               <div className="snapshot-photo">
-                <Image src={kiss} alt="Um beijo no teu rosto" fill sizes="(min-width: 75rem) 218px, (min-width: 48rem) 24vw, (min-width: 28rem) 190px, 43vw" />
+                <Image
+                  src={kiss}
+                  alt="Um beijo no teu rosto"
+                  fill
+                  quality={95}
+                  sizes="(min-width: 75rem) 320px, (min-width: 48rem) 32vw, (min-width: 28rem) 280px, 58vw"
+                />
               </div>
             </figure>
           </div>
@@ -200,8 +297,12 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <a className="wordmark" href="#inicio"><Heart /> Até o nosso abraço</a>
-          <p>Pelotas <span aria-hidden="true">↔</span> Belém</p>
+          <a className="wordmark" href="#inicio">
+            <Heart /> Até o nosso abraço
+          </a>
+          <p>
+            Pelotas <span aria-hidden="true">↔</span> Belém
+          </p>
         </div>
       </footer>
     </>
