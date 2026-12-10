@@ -8,7 +8,10 @@ import luggage from "./art/mala-de-viagem.webp";
 import Countdown from "./countdown";
 import FlightAwareLink from "./flight-aware-link";
 import LetterEnvelope from "./letter-envelope";
-import LetterScene, { letterMessagePages } from "./letter-scene";
+import LetterScene, {
+  LetterBackdrop,
+  letterMessagePages,
+} from "./letter-scene";
 import RouteMap from "./route-map";
 import {
   airports,
@@ -236,12 +239,9 @@ export default function Home() {
                 </time>
               </p>
               <h2 id="journey-title">
-                A tua viagem <em>até aqui.</em>
+                A sua viagem <em>até aqui.</em>
               </h2>
-              <p>
-                De ônibus de {groundLeg.from.city} até{" "}
-                {airports[groundLeg.to].city}. De lá, dois voos até Belém.
-              </p>
+              <p>De {groundLeg.from.city} até Belém. ♥️</p>
             </div>
             <div className="journey-layout">
               <RouteMap />
@@ -251,13 +251,14 @@ export default function Home() {
         </section>
 
         <section className="letter" id="carta" aria-labelledby="letter-title">
+          <LetterBackdrop />
           <div className="shell letter-layout">
             <div className="letter-copy">
               <p className="eyebrow">
                 <span aria-hidden="true">✦</span> Para você
               </p>
               <h2 id="letter-title">
-                Uma carta <em>pra ti.</em>
+                Uma <em>carta.</em>
               </h2>
               <p>Pra ler quando a saudade apertar.</p>
             </div>

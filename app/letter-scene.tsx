@@ -1,6 +1,7 @@
 import Image from "next/image";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import library from "./art/biblioteca-da-carta.png";
 import roses from "./art/rosas.webp";
 import ink from "./art/tinteiro.webp";
 
@@ -9,6 +10,20 @@ const handwriting = localFont({
   variable: "--font-handwriting",
   weight: "400",
 });
+
+export function LetterBackdrop({ eager = false }: { eager?: boolean }) {
+  return (
+    <div className="letter-backdrop" aria-hidden="true">
+      {/* <Image
+        src={library}
+        alt=""
+        fill
+        sizes="max(100vw, 150svh)"
+        loading={eager ? "eager" : "lazy"}
+      /> */}
+    </div>
+  );
+}
 
 export default function LetterScene({ children }: { children: ReactNode }) {
   return (

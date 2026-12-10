@@ -735,9 +735,30 @@
 }
 
 .letter {
+  position: relative;
+  isolation: isolate;
   overflow: clip;
   padding-block: clamp(4.1rem, 9vw, 8.8rem) clamp(4.25rem, 10vw, 9rem);
   background: #201525;
+}
+
+.letter-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.letter-backdrop img {
+  object-fit: cover;
+  object-position: 52% 27%;
+}
+
+.letter-backdrop::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #20152559, #20152512 45%, #20152577);
+  content: "";
 }
 
 .letter-layout {

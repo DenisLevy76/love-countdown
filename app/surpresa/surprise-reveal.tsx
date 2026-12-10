@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import EnvelopeArtwork from "../envelope-artwork";
-import LetterScene from "../letter-scene";
+import LetterScene, { LetterBackdrop } from "../letter-scene";
 import "./surprise.css";
 
 const easeOut = "cubic-bezier(.23, 1, .32, 1)";
@@ -115,6 +115,7 @@ export default function SurpriseReveal({ children }: { children: ReactNode }) {
           aria-label="Amor, uma cartinha pra você"
           inert={phase === "opening"}
         >
+          <LetterBackdrop eager />
           <LetterScene>
             <div className="letter-envelope" data-open={phase === "opening"}>
               <button

@@ -1,4 +1,5 @@
 .surprise-intro {
+  position: relative;
   isolation: isolate;
   display: grid;
   min-height: 100vh;
