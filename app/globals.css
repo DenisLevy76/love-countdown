@@ -735,6 +735,7 @@
 .letter-copy p:last-of-type { margin-inline: auto; }
 
 .letter-scene {
+  --envelope-width: 36rem;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -750,10 +751,6 @@
   inset: -6% -6% -16%;
   background: radial-gradient(ellipse, #76486480, #20152500 67%);
   content: "";
-}
-
-.letter-scene .envelope-trigger {
-  width: min(100%, 36rem);
 }
 
 .letter-roses,
