@@ -299,6 +299,7 @@ em { color: var(--rose-light); font-weight: 400; }
 
 .journey {
   --journey-ground: #1b1929;
+  --journey-panel-edge: #a7776f;
   position: relative;
   overflow: clip;
   background: radial-gradient(ellipse at 69% 15%, #242039, var(--journey-ground) 68%);
@@ -334,12 +335,17 @@ em { color: var(--rose-light); font-weight: 400; }
   gap: 1.4rem;
 }
 
+.route-map,
+.itinerary {
+  border: 1px solid var(--journey-panel-edge);
+  border-radius: .55rem;
+}
+
 .route-map {
   align-self: start;
   min-width: 0;
   margin: 0;
   background: #20192c;
-  border: 1px solid #634359;
   overflow: hidden;
 }
 
@@ -399,6 +405,14 @@ em { color: var(--rose-light); font-weight: 400; }
   transition: opacity 185ms var(--ease-out);
 }
 
+.map-ground-track {
+  stroke: var(--blush);
+  stroke-width: 2.5;
+  stroke-dasharray: 1 4;
+}
+
+.map-ground-origin { fill: var(--blush); }
+
 .map-halo { fill: #ffd0a12e; stroke: #f7bd8678; stroke-width: 1; }
 .map-pin { fill: #ffdba7; stroke: #5d344c; stroke-width: 1.7; }
 
@@ -415,6 +429,8 @@ em { color: var(--rose-light); font-weight: 400; }
   stroke-width: 5px;
   stroke-linejoin: round;
 }
+
+.map-ground-origin text { font-size: 19px; }
 
 .map-track[data-muted="true"] { opacity: .36; }
 .map-airport[data-muted="true"] { opacity: .62; }
@@ -442,6 +458,9 @@ em { color: var(--rose-light); font-weight: 400; }
 
 .map-leg-controls button span + span { color: var(--night-text); white-space: nowrap; }
 
+.map-ground-control { grid-column: 1 / -1; }
+.map-ground-control span:first-child { color: var(--blush); }
+
 .map-leg-controls button[aria-pressed="true"] {
   border-color: var(--starlight);
   background: #513447;
@@ -449,12 +468,9 @@ em { color: var(--rose-light); font-weight: 400; }
 }
 
 .itinerary {
-  --pass-edge: #a7776f;
   --pass-inset: clamp(.875rem, 2.5vw, 1.4rem);
   align-self: center;
   min-width: 0;
-  border: 1px solid var(--pass-edge);
-  border-radius: .55rem;
   background: #251a2c;
   container: boarding-pass / inline-size;
 }
@@ -466,8 +482,18 @@ em { color: var(--rose-light); font-weight: 400; }
   gap: .75rem;
   padding: 1rem var(--pass-inset);
   border-bottom: 1px solid #d9a78e42;
-  border-radius: .5rem .5rem 0 0;
   background: #322136;
+}
+
+.itinerary-ground {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .65rem;
+  padding: .7rem var(--pass-inset);
+  border-bottom: 1px dashed var(--night-line);
+  color: var(--night-text);
+  font-size: .77rem;
 }
 
 .itinerary-heading h3 {
@@ -604,7 +630,7 @@ em { color: var(--rose-light); font-weight: 400; }
   top: -.39rem;
   width: .4rem;
   height: .8rem;
-  border: 1px solid var(--pass-edge);
+  border: 1px solid var(--journey-panel-edge);
   background: var(--journey-ground);
   pointer-events: none;
   content: "";

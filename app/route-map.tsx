@@ -3,22 +3,27 @@
 import Image from "next/image";
 import { useState } from "react";
 import compass from "./art/bussola.webp";
-import { airports, formatTime, legLabel, legs } from "./itinerary";
+import { airports, formatTime, groundLeg, legLabel, legs } from "./itinerary";
 // Natural Earth 1:110m, public domain. Outlines are projected into the map's viewBox.
 import outlines from "./route-map-outlines.json";
 
-const points = Object.fromEntries(
-  Object.entries(airports).map(([code, airport]) => {
-    const [longitude, latitude] = airport.coordinates;
-    return [code, { x: 34 + (longitude + 76) * 10.6, y: 22 + (7 - latitude) * 8.7 }];
-  }),
-);
+function project([longitude, latitude]: readonly [number, number]) {
+  return { x: 34 + (longitude + 76) * 10.6, y: 22 + (7 - latitude) * 8.7 };
+}
 
-const labelsOnLeft = new Set(["BEL", "PET"]);
+const points = Object.fromEntries(
+  Object.entries(airports).map(([code, airport]) => [code, project(airport.coordinates)]),
+);
+const groundOrigin = project(groundLeg.from.coordinates);
+const groundDestination = points[groundLeg.to];
+
+const labelsOnLeft = new Set(["BEL"]);
 
 export default function RouteMap() {
-  const [selected, setSelected] = useState<number | null>(null);
-  const active = selected === null ? null : legs[selected];
+  const [selected, setSelected] = useState<number | "bus" | null>(null);
+  const active = typeof selected === "number" ? legs[selected] : null;
+  const groundSelected = selected === "bus";
+  const groundMuted = active !== null;
 
   return (
     <figure className="route-map" aria-label="Mapa dos trechos da viagem">
@@ -32,6 +37,11 @@ export default function RouteMap() {
           </g>
           <path d={outlines.Brazil} className="map-brazil" />
           <text x="240" y="177" className="map-country">BRASIL</text>
+          <path
+            d={`M ${groundOrigin.x} ${groundOrigin.y} L ${groundDestination.x} ${groundDestination.y}`}
+            className="map-track map-ground-track"
+            data-muted={groundMuted}
+          />
           {legs.map((leg, index) => {
             const from = points[leg.from];
             const to = points[leg.to];
@@ -50,7 +60,7 @@ export default function RouteMap() {
             <g
               key={code}
               className="map-airport"
-              data-muted={Boolean(active && active.from !== code && active.to !== code)}
+              data-muted={groundSelected ? code !== groundLeg.to : Boolean(active && active.from !== code && active.to !== code)}
             >
               <circle cx={point.x} cy={point.y} r="11" className="map-halo" />
               <circle cx={point.x} cy={point.y} r="5.5" className="map-pin" />
@@ -63,11 +73,26 @@ export default function RouteMap() {
               </text>
             </g>
           ))}
+          <g className="map-airport map-ground-origin" data-muted={groundMuted}>
+            <circle cx={groundOrigin.x} cy={groundOrigin.y} r="4" />
+            <text x={groundOrigin.x - 12} y={groundOrigin.y + 5} textAnchor="end">
+              {groundLeg.from.city}
+            </text>
+          </g>
         </svg>
         <Image src={compass} alt="" className="route-map-compass" sizes="(min-width: 52rem) 144px, 25vw" />
       </div>
       <figcaption className="route-map-caption">
         <div className="map-leg-controls" role="group" aria-label="Destacar um trecho no mapa">
+          <button
+            className="map-ground-control"
+            type="button"
+            aria-pressed={groundSelected}
+            onClick={() => setSelected(groundSelected ? null : "bus")}
+          >
+            <span>Ônibus</span>
+            <span>{groundLeg.from.city} → {airports[groundLeg.to].city}</span>
+          </button>
           {legs.map((leg, index) => (
             <button
               key={leg.number}
@@ -83,7 +108,9 @@ export default function RouteMap() {
         <p role="status">
           {active
             ? `${legLabel(active)} · ${formatTime(active.departure)} → ${formatTime(active.arrival)}`
-            : "Pelotas → Guarulhos → Belém"}
+            : groundSelected
+              ? `Trecho de ônibus · ${groundLeg.from.city}, ${groundLeg.from.state} → ${airports[groundLeg.to].city}, ${airports[groundLeg.to].state}`
+              : `${groundLeg.from.city} → Pelotas → Guarulhos → Belém`}
         </p>
       </figcaption>
     </figure>

@@ -4,6 +4,11 @@ export const airports = {
   BEL: { city: "Belém", state: "PA", name: "Val de Cans", coordinates: [-48.48, -1.38] },
 } as const;
 
+export const groundLeg = {
+  from: { city: "Candiota", state: "RS", coordinates: [-53.673, -31.558] },
+  to: "PET",
+} as const;
+
 export const legs = [
   {
     number: "LA4745",

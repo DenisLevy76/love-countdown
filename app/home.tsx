@@ -14,6 +14,7 @@ import {
   airports,
   duration,
   formatTime,
+  groundLeg,
   legs,
   localDate,
   shortDate,
@@ -24,6 +25,12 @@ const [firstLeg, lastLeg] = legs;
 function JourneyItinerary() {
   return (
     <article className="itinerary" aria-labelledby="boarding-pass-title">
+      <div className="itinerary-ground">
+        <p className="itinerary-airline">Trecho de ônibus</p>
+        <p>
+          {groundLeg.from.city}, {groundLeg.from.state} → {airports[groundLeg.to].city}, {airports[groundLeg.to].state}
+        </p>
+      </div>
       <header className="itinerary-heading">
         <div>
           <p className="itinerary-airline">
@@ -89,7 +96,7 @@ function JourneyItinerary() {
             </dd>
           </div>
           <div>
-            <dt>Tempo total</dt>
+            <dt>Total aéreo</dt>
             <dd>
               <strong>{duration(firstLeg.departure, lastLeg.arrival)}</strong>
             </dd>
@@ -230,7 +237,10 @@ export default function Home() {
               <h2 id="journey-title">
                 A tua viagem <em>até aqui.</em>
               </h2>
-              <p>Da decolagem em Pelotas à madrugada em Belém.</p>
+              <p>
+                De ônibus de {groundLeg.from.city} até {airports[groundLeg.to].city}.
+                De lá, dois voos até Belém.
+              </p>
             </div>
             <div className="journey-layout">
               <RouteMap />
