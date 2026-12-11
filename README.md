@@ -100,6 +100,10 @@ pnpm start
 
 Os horários e o voo de chegada são configurados em [`app/itinerary.ts`](app/itinerary.ts). As páginas de texto ficam em [`app/letter-scene.tsx`](app/letter-scene.tsx).
 
+### Prévia do link no Discord
+
+Envie o endereço público de `/surpresa` para compartilhar o convite com a imagem da cartinha fechada. Em hospedagem própria, defina `SITE_URL` com a origem pública da aplicação antes de `pnpm build`, incluindo `https://`. Na Vercel, o projeto também pode usar o domínio fornecido pelas variáveis do deploy.
+
 ## Créditos
 
 Ilustrações de cena e acessórios criados para o projeto, incluindo artes geradas com ImageGen. Base cartográfica do [Natural Earth](https://www.naturalearthdata.com/) e consulta externa dos voos pelo [FlightAware](https://pt.flightaware.com/). As licenças das fontes acompanham os arquivos em [`app/fonts/`](app/fonts/).

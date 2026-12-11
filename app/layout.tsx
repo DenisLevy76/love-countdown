@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { siteName, siteUrl } from "./site-metadata";
 import "./globals.css";
 
 const sans = localFont({
@@ -25,13 +26,13 @@ const display = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Até o nosso abraço",
-  description:
-    "De Candiota a Belém, uma contagem regressiva para o nosso reencontro.",
+  metadataBase: siteUrl,
+  title: siteName,
 };
 
 export const viewport: Viewport = {
   viewportFit: "cover",
+  themeColor: "#302037",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Home from "../home";
+import { pageMetadata } from "../site-metadata";
 import SurpriseReveal from "./surprise-reveal";
 
-const title = "Amor, uma cartinha pra você";
-const description = "Abre quando puder, meu amor. ♥";
-
 export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website" },
+  ...pageMetadata(
+    "/surpresa",
+    "Amor, uma cartinha pra você 💌",
+    "Guardei uma surpresa nesse envelope. Abre quando puder, meu amor. ♥",
+  ),
   robots: { index: false, follow: false },
 };
 

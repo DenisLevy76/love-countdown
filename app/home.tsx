@@ -152,11 +152,10 @@ export default function Home() {
                 <span aria-hidden="true">✦</span> De Candiota a Belém
               </p>
               <h1 id="hero-title" tabIndex={-1}>
-                Até o nosso <em>abraço.</em>
+                O nosso proximo <em>abraço.</em>
               </h1>
               <p className="hero-description">
-                A saudade já tem hora pra acabar. Tô contando os segundos pra te
-                abraçar de novo.
+                De novo a saudade tem data e hora pra acabar!
               </p>
               <Countdown arrival={lastLeg.arrival} />
               <p className="arrival">
