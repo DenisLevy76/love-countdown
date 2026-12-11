@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import EnvelopeArtwork from "../envelope-artwork";
+import EnvelopeArtwork, { measureEnvelopeOpening } from "../envelope-artwork";
 import LetterScene, { LetterBackdrop } from "../letter-scene";
 import "./surprise.css";
 
@@ -54,30 +54,19 @@ export default function SurpriseReveal({ children }: { children: ReactNode }) {
     }
 
     const source = artwork.getBoundingClientRect();
+    const mouth = measureEnvelopeOpening(artwork);
     const { clientWidth, clientHeight } = document.documentElement;
-    const foldPoint = Number(
-      getComputedStyle(artwork).getPropertyValue("--envelope-pocket-point"),
-    );
-    const sheetWidth = source.width * .84;
-    const sheetHeight = Math.min(source.height * .73, Math.max(0, source.top - 8));
-    const left = Math.max(0, source.left + (source.width - sheetWidth) / 2);
-    const tucked = source.top + source.height * (foldPoint + .02);
-    const lifted = Math.max(4, source.top - sheetHeight - 4);
+    const sheetWidth = mouth.width * .9;
+    const sheetHeight = Math.min(source.height * .73, Math.max(0, mouth.top - 8));
+    const left = Math.max(0, mouth.center - sheetWidth / 2);
+    const tucked = mouth.bottom + 3;
+    const lifted = Math.max(4, mouth.top - sheetHeight - 4);
     const foldedAt = (top: number) => {
       const insets = [top, clientWidth - left - sheetWidth, clientHeight - top - sheetHeight, left]
         .map(value => `${Math.max(0, value)}px`)
         .join(" ");
       return `inset(${insets} round 4px)`;
     };
-
-    // Mask the paper at the envelope's opening while the original pocket stays in the scene.
-    const mouthCenter = source.left + source.width / 2;
-    const pocketTip = source.top + source.height * foldPoint;
-    const envelopeOpening = `polygon(
-      0 0, 100% 0, 100% ${source.top}px,
-      ${source.right}px ${source.top}px, ${mouthCenter}px ${pocketTip}px,
-      ${source.left}px ${source.top}px, 0 ${source.top}px
-    )`;
 
     const timing: KeyframeAnimationOptions = { duration, fill: "both" };
     setPhase("opening");
@@ -95,8 +84,8 @@ export default function SurpriseReveal({ children }: { children: ReactNode }) {
         { opacity: 0 },
       ], timing),
       layer.animate([
-        { clipPath: envelopeOpening, offset: 0 },
-        { clipPath: envelopeOpening, offset: .49 },
+        { clipPath: mouth.clipPath, offset: 0 },
+        { clipPath: mouth.clipPath, offset: .49 },
         { clipPath: "none", offset: .49 },
         { clipPath: "none" },
       ], timing),

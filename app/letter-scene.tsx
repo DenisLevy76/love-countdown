@@ -1,9 +1,10 @@
 import Image from "next/image";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import library from "./art/biblioteca-da-carta.png";
-import roses from "./art/rosas.webp";
-import ink from "./art/tinteiro.webp";
+import belemWindow from "./art/janela-de-belem-mesa.webp";
+import belemWindowMobile from "./art/janela-de-belem-mobile.jpg";
+import coffeeAndBooks from "./art/cafe-e-livros.webp";
+import ink from "./art/tinteiro-da-mesa.webp";
 
 const handwriting = localFont({
   src: "./fonts/kalam.woff2",
@@ -14,13 +15,19 @@ const handwriting = localFont({
 export function LetterBackdrop({ eager = false }: { eager?: boolean }) {
   return (
     <div className="letter-backdrop" aria-hidden="true">
-      {/* <Image
-        src={library}
-        alt=""
-        fill
-        sizes="max(100vw, 150svh)"
-        loading={eager ? "eager" : "lazy"}
-      /> */}
+      <picture>
+        <source
+          media="(width < 44rem) and (orientation: portrait)"
+          srcSet={belemWindowMobile.src}
+        />
+        <Image
+          src={belemWindow}
+          alt=""
+          fill
+          sizes="max(100vw, 196svh)"
+          loading={eager ? "eager" : "lazy"}
+        />
+      </picture>
     </div>
   );
 }
@@ -32,13 +39,13 @@ export default function LetterScene({ children }: { children: ReactNode }) {
         src={ink}
         alt=""
         className="letter-ink"
-        sizes="(width < 44rem) clamp(7rem, 33vw, 12rem), clamp(7rem, 26vw, 20rem)"
+        sizes="(width < 44rem) clamp(6.25rem, 29vw, 11rem), clamp(7rem, 23vw, 17rem)"
       />
       <Image
-        src={roses}
+        src={coffeeAndBooks}
         alt=""
-        className="letter-roses"
-        sizes="(width < 44rem) clamp(9.5rem, 48vw, 17rem), clamp(9rem, 37vw, 28rem)"
+        className="letter-coffee scale-125"
+        sizes="(width < 44rem) clamp(10rem, 55vw, 20rem), clamp(10rem, 42vw, 30rem)"
       />
       {children}
     </div>
@@ -58,9 +65,9 @@ export const letterMessagePages = [
     <h3>Meu amor,</h3>
     <p>nem acredito que vamos viver tudo isso de novo!</p>
     <p>
-      Aquele momento de ver tantas pessoas saindo pela porta, enquanto meus
-      olhos procuram pela única que realmente importa. Aquele nervosismo que faz
-      o coração acelerar e o tempo parecer parado, como se a hora nunca fosse
+      Aquele momento de ver tantas pessoas saindo pela porta do desembarque,
+      enquanto eu procuro pela única que realmente importa. Aquele nervosismo, o
+      coração acelerado e o tempo parecer parado, como se a hora nunca fosse
       chegar.
     </p>
   </LetterPage>,
@@ -68,27 +75,28 @@ export const letterMessagePages = [
     <p>
       Até que, finalmente, você aparece. E, de repente, todas as outras pessoas
       parecem desaparecer. No meio de tanta gente, só consigo enxergar você. A
-      pessoa que eu tanto esperava, que eu tanto queria ter por perto,
-      finalmente vindo na minha direção. ❤️
+      pessoa que eu tanto tenho saudade, que eu tanto queria ter por perto,
+      finalmente vindo na minha direção ❤️
     </p>
   </LetterPage>,
   <LetterPage key="abraço">
     <p>
-      Vou estar te esperando em Belém, contando os segundos para te ver, te
+      Estou te esperando em Belém, amor, contando os segundos para te ver, te
       encher de beijinhos e te dar aquele abraço demorado, sem pressa de soltar.
-      Poder te ter pertinho de mim, sem uma tela nos separando, sem precisar
-      desejar que o tempo passe mais devagar a cada despedida.
+      Poder te ter pertinho de mim, sem uma tela nos separando de novo e sem
+      precisar se preocupar com despedidas por um bom tempo.
     </p>
   </LetterPage>,
   <LetterPage key="carinho">
     <p>
-      Mal posso esperar para transformar toda essa saudade em carinho,
-      aproveitar os nossos momentos juntos e encontrar felicidade até nas
-      pequenas coisas da rotina, simplesmente por ter você ao meu lado.
+      Mal posso esperar para te entregar pessoalmente cada beijo e carinho que
+      estou guardando pra você, aproveitar os nossos momentos juntos e ser feliz
+      compartilhando as pequenas coisas da rotina, simplesmente por ter você ao
+      meu lado.
     </p>
     <p>
-      Que delícia saber que, daqui a pouquinho, a distância vai dar lugar ao
-      nosso abraço novamente.
+      Que delícia saber que, daqui a pouquinho nós vamos estar de conchinha de
+      novo.
     </p>
     <p className="signature">Te amo muito, minha vida! ❤️</p>
   </LetterPage>,

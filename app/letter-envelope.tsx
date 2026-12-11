@@ -5,7 +5,7 @@ import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import portrait from "../public/imagem1.jpg";
 import costumes from "../public/imagem2.jpg";
 import kiss from "../public/imagem3.jpg";
-import EnvelopeArtwork from "./envelope-artwork";
+import EnvelopeArtwork, { measureEnvelopeOpening } from "./envelope-artwork";
 
 const easeOut = "cubic-bezier(.23, 1, .32, 1)";
 const easeInOut = "cubic-bezier(.77, 0, .175, 1)";
@@ -34,7 +34,9 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
   const next = useRef<HTMLButtonElement>(null);
   const animations = useRef<Animation[]>([]);
   const closing = useRef(false);
-  const swipeStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
+  const swipeStart = useRef<{ pointerId: number; x: number; y: number } | null>(
+    null,
+  );
 
   function playPaperMotion(direction: PlaybackDirection) {
     if (
@@ -47,33 +49,22 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
       return;
 
     const source = envelope.current.getBoundingClientRect();
-    const layer = paperLayer.current.getBoundingClientRect();
-    const destination = paper.current.getBoundingClientRect();
-    const foldPoint = Number(
-      getComputedStyle(envelope.current).getPropertyValue("--envelope-pocket-point"),
+    const mouth = measureEnvelopeOpening(
+      envelope.current,
+      paperLayer.current.getBoundingClientRect(),
     );
-    const width = source.width * 0.78;
+    const destination = paper.current.getBoundingClientRect();
+    const width = mouth.width * 0.86;
     const height = source.height * 0.42;
-    const startX = source.left + (source.width - width) / 2;
-    const startY = source.top + source.height * (foldPoint + 0.02);
-    const liftY = source.top - height - 8;
+    const startX = mouth.center - width / 2;
+    const startY = mouth.bottom + 3;
+    const liftY = mouth.top - height - 8;
     const scaleX = width / destination.width;
     const scaleY = height / destination.height;
 
     const foldedAt = (y: number) =>
       `translate3d(${startX - destination.left}px, ${y - destination.top}px, 0) scale(${scaleX}, ${scaleY})`;
 
-    // Follow the pocket's V so the middle of the sheet is visible before its sides clear.
-    const mouthTop = source.top - layer.top;
-    const mouthLeft = source.left - layer.left;
-    const mouthRight = source.right - layer.left;
-    const mouthCenter = (mouthLeft + mouthRight) / 2;
-    const pocketTip = mouthTop + source.height * foldPoint;
-    const envelopeOpening = `polygon(
-      0 0, 100% 0, 100% ${mouthTop}px,
-      ${mouthRight}px ${mouthTop}px, ${mouthCenter}px ${pocketTip}px,
-      ${mouthLeft}px ${mouthTop}px, 0 ${mouthTop}px
-    )`;
     const foldedOutline = "inset(0 round .3rem)";
 
     const timing: KeyframeAnimationOptions = {
@@ -98,7 +89,11 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
             clipPath: foldedOutline,
             easing: easeInOut,
           },
-          { offset: 1, transform: "none", clipPath: "inset(-4rem round .3rem)" },
+          {
+            offset: 1,
+            transform: "none",
+            clipPath: "inset(-4rem round .3rem)",
+          },
         ],
         timing,
       ),
@@ -121,8 +116,8 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
       ),
       paperLayer.current.animate(
         [
-          { offset: 0, clipPath: envelopeOpening },
-          { offset: 0.55, clipPath: envelopeOpening },
+          { offset: 0, clipPath: mouth.clipPath },
+          { offset: 0.55, clipPath: mouth.clipPath },
           { offset: 0.55, clipPath: "none" },
           { offset: 1, clipPath: "none" },
         ],
@@ -253,7 +248,9 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
               className="letter-pages"
               onPointerDown={startSwipe}
               onPointerUp={finishSwipe}
-              onPointerCancel={() => { swipeStart.current = null; }}
+              onPointerCancel={() => {
+                swipeStart.current = null;
+              }}
             >
               {pages.map((page, index) => (
                 <div
@@ -283,7 +280,11 @@ export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
                 </figure>
               ))}
             </div>
-            <div className="letter-pages-nav" role="group" aria-label="Trocar de folha">
+            <div
+              className="letter-pages-nav"
+              role="group"
+              aria-label="Trocar de folha"
+            >
               <button
                 type="button"
                 aria-label="Folha anterior"
