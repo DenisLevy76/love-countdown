@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import reunionDrawing from "../art/juntos-novamente.png";
 import Home from "../home";
 import { pageMetadata } from "../site-metadata";
 import SurpriseReveal from "./surprise-reveal";
@@ -13,5 +14,14 @@ export const metadata: Metadata = {
 };
 
 export default function SurprisePage() {
-  return <SurpriseReveal><Home /></SurpriseReveal>;
+  return (
+    <SurpriseReveal>
+      <Home
+        extraPhoto={{
+          src: reunionDrawing,
+          alt: "Desenho de nós dois abraçados no aeroporto à noite, com chapéus de bruxinho",
+        }}
+      />
+    </SurpriseReveal>
+  );
 }

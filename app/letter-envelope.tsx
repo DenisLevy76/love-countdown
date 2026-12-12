@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import portrait from "../public/imagem1.jpg";
 import costumes from "../public/imagem2.jpg";
@@ -10,7 +10,9 @@ import EnvelopeArtwork, { measureEnvelopeOpening } from "./envelope-artwork";
 const easeOut = "cubic-bezier(.23, 1, .32, 1)";
 const easeInOut = "cubic-bezier(.77, 0, .175, 1)";
 
-const photos = [
+export type LetterPhoto = { src: StaticImageData; alt: string };
+
+const defaultPhotos: LetterPhoto[] = [
   { src: portrait, alt: "Nós dois juntinhos, lado a lado" },
   { src: costumes, alt: "Nós dois de chapéu de bruxo, em frente ao espelho" },
   { src: kiss, alt: "Um beijo no teu rosto" },
@@ -20,7 +22,14 @@ function reduceMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export default function LetterEnvelope({ pages }: { pages: ReactNode[] }) {
+export default function LetterEnvelope({
+  pages,
+  extraPhoto,
+}: {
+  pages: ReactNode[];
+  extraPhoto?: LetterPhoto;
+}) {
+  const photos = extraPhoto ? [...defaultPhotos, extraPhoto] : defaultPhotos;
   const sheetCount = pages.length + photos.length;
   const [isOpen, setIsOpen] = useState(false);
   const [activeSheet, setActiveSheet] = useState(0);

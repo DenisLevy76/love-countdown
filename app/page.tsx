@@ -1,4 +1,5 @@
 import { pageMetadata, siteName } from "./site-metadata";
+import Home from "./home";
 
 export const metadata = pageMetadata(
   "/",
@@ -6,4 +7,6 @@ export const metadata = pageMetadata(
   "De Candiota a Belém, uma contagem regressiva e uma cartinha para o nosso reencontro.",
 );
 
-export { default } from "./home";
+export default function HomePage() {
+  return <Home />;
+}

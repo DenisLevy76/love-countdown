@@ -7,7 +7,7 @@ import flightSky from "./art/travessia.png";
 import luggage from "./art/mala-de-viagem.webp";
 import Countdown from "./countdown";
 import FlightAwareLink from "./flight-aware-link";
-import LetterEnvelope from "./letter-envelope";
+import LetterEnvelope, { type LetterPhoto } from "./letter-envelope";
 import LetterScene, {
   LetterBackdrop,
   letterMessagePages,
@@ -112,7 +112,7 @@ function JourneyItinerary() {
   );
 }
 
-export default function Home() {
+export default function Home({ extraPhoto }: { extraPhoto?: LetterPhoto }) {
   return (
     <>
       <a className="skip-link" href="#reencontro">
@@ -262,7 +262,7 @@ export default function Home() {
               <p>Pra ler quando a saudade apertar.</p>
             </div>
             <LetterScene>
-              <LetterEnvelope pages={letterMessagePages} />
+              <LetterEnvelope pages={letterMessagePages} extraPhoto={extraPhoto} />
             </LetterScene>
           </div>
         </section>
